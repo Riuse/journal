@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Расписание</h2>
+    <table>
+        <thead><tr><th>День</th><th>Время</th><th>Предмет</th><th>Группа</th><th>Аудитория</th></tr></thead>
+        <tbody>
+        {% for item in schedules %}
+            <tr>
+                <td>{{ item.get_weekday_display }}</td>
+                <td>{{ item.start_time }}</td>
+                <td>{{ item.subject }}</td>
+                <td>{{ item.class_group }}</td>
+                <td>{{ item.classroom }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Нет данных</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

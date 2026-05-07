@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн-дневник</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1>Онлайн-дневники и журналы</h1>
+        <nav>
+            <a href="{% url 'users:dashboard' %}">Дашборд</a>
+            <a href="{% url 'academics:schedule-list' %}">Расписание</a>
+            <a href="{% url 'diary:grade-list' %}">Оценки</a>
+            <a href="{% url 'diary:homework-list' %}">Домашние задания</a>
+            <a href="{% url 'diary:attendance-list' %}">Посещаемость</a>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}" class="inline-form">
+                    {% csrf_token %}
+                    <button type="submit">Выход</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Вход</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

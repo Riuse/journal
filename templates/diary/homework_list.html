@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Домашние задания</h2>
+    {% if can_manage %}
+        <p><a href="{% url 'diary:homework-create' %}">Добавить домашнее задание</a></p>
+    {% endif %}
+    <ul class="cards">
+    {% for item in homeworks %}
+        <li>
+            <strong>{{ item.title }}</strong> ({{ item.subject }})<br>
+            Срок: {{ item.due_date }}<br>
+            {{ item.description }}
+        </li>
+    {% empty %}
+        <li>Нет заданий</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endblock %}

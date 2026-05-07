@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Дашборд</h2>
+    <p>Роль: {{ role|default:"не назначена" }}</p>
+    <ul>
+        <li><a href="{% url 'academics:schedule-list' %}">Расписание</a></li>
+        <li><a href="{% url 'diary:grade-list' %}">Журнал оценок</a></li>
+        <li><a href="{% url 'diary:homework-list' %}">Домашние задания</a></li>
+        <li><a href="{% url 'diary:attendance-list' %}">Посещаемость</a></li>
+    </ul>
+</section>
+{% endblock %}
